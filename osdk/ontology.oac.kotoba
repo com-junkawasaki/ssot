@@ -1,0 +1,136 @@
+; Pure Kotoba S-form Companion Ontology for com-junkawasaki/ssot
+; Conforms to kotoba/oac/v1 S-form (zero EDN reader tags, Data != Authority).
+; Primary executable OSDK SSOT: osdk/ontology.mts + osdk/runtime.mts
+
+(ontology com.junkawasaki.ssotfsmontology.ontology
+  (:version 1)
+  (:schema-version "kotoba/oac/v1")
+  (:status :active-companion)
+  (:verification-state :hypothesis)
+  (:as-of "2026-12-16")
+  (:authority "com-junkawasaki/ssot")
+  (:iri-base "https://itonami.cloud/ns/ssot-fsm-ontology#")
+  (:imports ["lang/ontology-as-code.kotoba" "west-manifest/docs/process-cycle/ontology/oac/governance-core.kotoba" "itonami/ontology/oac-keisan-shushu.kotoba"])
+
+  (class :ssot-fsm-ontology/FsmDefinition
+    (:extends [:kotoba/Resource])
+    (:implements [:gov/DomainGovernedArtifact :gov/DomainGovernedArtifact])
+    (:verification-state :hypothesis)
+    (:primary-key :ssot-fsm-ontology/entityId)
+    (:required [:ssot-fsm-ontology/entityId :ssot-fsm-ontology/name :ssot-fsm-ontology/filePath :ssot-fsm-ontology/stateCount :ssot-fsm-ontology/eventCount :ssot-fsm-ontology/lastModified :ssot-fsm-ontology/isLocked])
+    (:invariant "An FsmDefinition must contain at least one FsmStateNode marked as initial and at least one FsmEvent.")
+    (:meaning "aggregate-root"))
+
+  (class :ssot-fsm-ontology/FsmStateNode
+    (:extends [:kotoba/Resource])
+    (:implements [:gov/DomainGovernedArtifact :gov/DomainGovernedArtifact])
+    (:verification-state :hypothesis)
+    (:primary-key :ssot-fsm-ontology/entityId)
+    (:required [:ssot-fsm-ontology/entityId :ssot-fsm-ontology/stateName :ssot-fsm-ontology/isInitial :ssot-fsm-ontology/isFinal :ssot-fsm-ontology/entryAction :ssot-fsm-ontology/exitAction])
+    (:invariant "No two FsmStateNodes within the same FsmDefinition may share the same stateName.")
+    (:meaning "domain-invariant"))
+
+  (class :ssot-fsm-ontology/FsmEvent
+    (:extends [:kotoba/Resource])
+    (:implements [:gov/DomainGovernedArtifact :gov/DomainGovernedArtifact])
+    (:verification-state :hypothesis)
+    (:primary-key :ssot-fsm-ontology/entityId)
+    (:required [:ssot-fsm-ontology/entityId :ssot-fsm-ontology/eventName :ssot-fsm-ontology/guardExpression :ssot-fsm-ontology/priority :ssot-fsm-ontology/isExternal])
+    (:invariant "A GeneratedArtifact is considered stale when its generatedAt timestamp precedes the lastModified timestamp of its source FsmDefinition.")
+    (:meaning "domain-invariant"))
+
+  (class :ssot-fsm-ontology/GeneratedArtifact
+    (:extends [:kotoba/Resource])
+    (:implements [:gov/DomainGovernedArtifact :gov/DomainGovernedArtifact])
+    (:verification-state :hypothesis)
+    (:primary-key :ssot-fsm-ontology/entityId)
+    (:required [:ssot-fsm-ontology/entityId :ssot-fsm-ontology/targetLanguage :ssot-fsm-ontology/outputPath :ssot-fsm-ontology/lineCount :ssot-fsm-ontology/generatedAt :ssot-fsm-ontology/isStale])
+    (:invariant "LintDiagnostic severity values must be one of: error, warning, info.")
+    (:meaning "domain-invariant"))
+
+  (class :ssot-fsm-ontology/LintDiagnostic
+    (:extends [:kotoba/Resource])
+    (:implements [:gov/DomainGovernedArtifact :gov/DomainGovernedArtifact])
+    (:verification-state :hypothesis)
+    (:primary-key :ssot-fsm-ontology/entityId)
+    (:required [:ssot-fsm-ontology/entityId :ssot-fsm-ontology/severity :ssot-fsm-ontology/message :ssot-fsm-ontology/lineNumber :ssot-fsm-ontology/columnNumber :ssot-fsm-ontology/ruleCode])
+    (:invariant "A DslCrate's crateRole must be one of: parser, codegen, linter, example.")
+    (:meaning "domain-invariant"))
+
+  (class :ssot-fsm-ontology/DslCrate
+    (:extends [:kotoba/Resource])
+    (:implements [:gov/DomainGovernedArtifact :gov/DomainGovernedArtifact])
+    (:verification-state :hypothesis)
+    (:primary-key :ssot-fsm-ontology/entityId)
+    (:required [:ssot-fsm-ontology/entityId :ssot-fsm-ontology/crateName :ssot-fsm-ontology/crateRole :ssot-fsm-ontology/sourceFileCount :ssot-fsm-ontology/lastBuildAt :ssot-fsm-ontology/hasTests])
+    (:invariant "Data != Authority; requires VALIDATE_ONLY before execution.")
+    (:meaning "A Rust crate within the workspace that participates in the FSM DSL toolchain (parser, codegen, linter, or example)."))
+
+  (relation :ssot-fsm-ontology/containsStateNode
+    (:from :ssot-fsm-ontology/FsmDefinition)
+    (:to :ssot-fsm-ontology/FsmStateNode)
+    (:foreign-key :ssot-fsm-ontology/entityId))
+
+  (relation :ssot-fsm-ontology/containsEvent
+    (:from :ssot-fsm-ontology/FsmDefinition)
+    (:to :ssot-fsm-ontology/FsmEvent)
+    (:foreign-key :ssot-fsm-ontology/entityId))
+
+  (relation :ssot-fsm-ontology/producesArtifact
+    (:from :ssot-fsm-ontology/FsmDefinition)
+    (:to :ssot-fsm-ontology/GeneratedArtifact)
+    (:foreign-key :ssot-fsm-ontology/entityId))
+
+  (relation :ssot-fsm-ontology/reportsDiagnostic
+    (:from :ssot-fsm-ontology/FsmDefinition)
+    (:to :ssot-fsm-ontology/LintDiagnostic)
+    (:foreign-key :ssot-fsm-ontology/entityId))
+
+  (relation :ssot-fsm-ontology/ownsCrate
+    (:from :ssot-fsm-ontology/FsmDefinition)
+    (:to :ssot-fsm-ontology/DslCrate)
+    (:foreign-key :ssot-fsm-ontology/entityId))
+
+  (cross-relation :ssot-fsm-ontology/ssotFsmOntologyToRepositoryAnchor
+    (:from :ssot-fsm-ontology/FsmDefinition)
+    (:target-ontology "west-manifest.governance-core")
+    (:to :gov/RepositoryAnchor)
+    (:foreign-key :ssot-fsm-ontology/repositoryAnchorId))
+
+  (cross-relation :ssot-fsm-ontology/ssotFsmOntologyToCanonicalParent
+    (:from :ssot-fsm-ontology/FsmDefinition)
+    (:target-ontology "itonami.oac.keisan.shushu")
+    (:to :oac/SekaiShushuDomain)
+    (:foreign-key :ssot-fsm-ontology/canonicalTargetId))
+
+  (action :ssot-fsm-ontology/validate-fsm-definition
+    (:target :ssot-fsm-ontology/FsmDefinition)
+    (:execution-protocol :validate-only-then-execute)
+    (:authority :none-data-only)
+    (:meaning "Runs the ssot-linter against the .ssot file and creates LintDiagnostic records for any issues found."))
+
+  (action :ssot-fsm-ontology/regenerate-artifact
+    (:target :ssot-fsm-ontology/GeneratedArtifact)
+    (:execution-protocol :validate-only-then-execute)
+    (:authority :none-data-only)
+    (:meaning "Re-runs fsm-codegen for the specified target language and updates the artifact's generatedAt timestamp and isStale flag."))
+
+  (action :ssot-fsm-ontology/lock-fsm-definition
+    (:target :ssot-fsm-ontology/FsmDefinition)
+    (:execution-protocol :validate-only-then-execute)
+    (:authority :none-data-only)
+    (:meaning "Sets isLocked to true to prevent further edits, typically used before code generation or release."))
+
+  (action :ssot-fsm-ontology/promote-state-node
+    (:target :ssot-fsm-ontology/FsmStateNode)
+    (:execution-protocol :validate-only-then-execute)
+    (:authority :none-data-only)
+    (:meaning "Marks a state node as the initial state by setting isInitial to true and clearing it on any existing initial state."))
+
+  (action :ssot-fsm-ontology/flag-stale-artifact
+    (:target :ssot-fsm-ontology/GeneratedArtifact)
+    (:execution-protocol :validate-only-then-execute)
+    (:authority :none-data-only)
+    (:meaning "Sets isStale to true when the source .ssot definition has been modified since the last generation."))
+
+)

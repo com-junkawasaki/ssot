@@ -1,0 +1,94 @@
+{
+  "ontologyRid": "ri.ontology.main.ontology.com-junkawasaki-ssot-v1",
+  "ontologyApiName": "comJunkawasakiSsot",
+  "ontologySha256": "40660f315e86b047b33eefefb56034dee76f438f2188def81b1b68e599ec2e7c",
+  "ontologyMetadataSha256": "1a022cf4d57f791b23e62415a9296f846848f1e1fc00d71e098f9b0568e4acff",
+  "sdkTreeSha256": "ea94ff6524f11a0951bee4b731a783cbdc3d230c22f321e80ec85b6205cc93b9",
+  "fileCount": 21,
+  "files": [
+    {
+      "path": "sdk/OntologyMetadata.ts",
+      "sha256": "2d27fcf7aee2e8af9ac72d686362484f45e51d3d6e20ab0e4d604ef5df704e04"
+    },
+    {
+      "path": "sdk/index.ts",
+      "sha256": "407a534d95fc4781aa970b19caf2d8c7916b6411bdfb65c7ba7f3889c7d59e67"
+    },
+    {
+      "path": "sdk/ontology/actions.ts",
+      "sha256": "bb7bfd36149c9b88361943dfe111fc8a809df306158b02e9619cc3f06bc1f347"
+    },
+    {
+      "path": "sdk/ontology/actions/flagStaleArtifact.ts",
+      "sha256": "b736d6a93732a46cbe05d33441e2d99fe68d60c51bda82d27dc6b990deb7f6a4"
+    },
+    {
+      "path": "sdk/ontology/actions/lockFsmDefinition.ts",
+      "sha256": "90cbb066fa725cbb3dedc8b95c08871c395b93749f0fada9414c09b876a22e25"
+    },
+    {
+      "path": "sdk/ontology/actions/promoteStateNode.ts",
+      "sha256": "c8d0369ea1d1d99230a1d71e7f31013f63090eeb404cca3487d1a0ab3cee17a6"
+    },
+    {
+      "path": "sdk/ontology/actions/regenerateArtifact.ts",
+      "sha256": "970d69c6f3d19a96b9b92d5d29b14dbe3d173e84f3a237c5aa3cb3836b2f34ac"
+    },
+    {
+      "path": "sdk/ontology/actions/validateFsmDefinition.ts",
+      "sha256": "079e64009f9c50e4b3c95e2bb130eeef4ce9395afeee48425532932135c7c8f9"
+    },
+    {
+      "path": "sdk/ontology/agents.ts",
+      "sha256": "8e609bb71c20b858c77f0e9f90bb1319db8477b13f9f965f1a1e18524bf50881"
+    },
+    {
+      "path": "sdk/ontology/interfaces.ts",
+      "sha256": "880015bae18831f601d8d4b2bac91a534e2cc2b1b79c6e75658dbf90cf86e3b5"
+    },
+    {
+      "path": "sdk/ontology/interfaces/DomainGovernedArtifact.ts",
+      "sha256": "ac53fde8353c9801d02af7d3d3bfeb11ad11ae20d715e847a3bde7fb8a24ea8b"
+    },
+    {
+      "path": "sdk/ontology/objects.ts",
+      "sha256": "e13bf24bbc6b7c8e6a4ddab4986c5f5353b315d213fadf0592734c67ff5b8021"
+    },
+    {
+      "path": "sdk/ontology/objects/DslCrate.ts",
+      "sha256": "a5bd306466c8334451bae6ecbd23809cadb653a83e3f8698cded79d7f48d16f0"
+    },
+    {
+      "path": "sdk/ontology/objects/FsmDefinition.ts",
+      "sha256": "0eb6ab0b8fe9e6554ab1ddc88e6959fe3ff0d47da3b1b941bf48a49bcaeecff3"
+    },
+    {
+      "path": "sdk/ontology/objects/FsmEvent.ts",
+      "sha256": "56b5c2e5ce6366161561c68bd6e5f44ce58b38913cc95c6e958011c36943438e"
+    },
+    {
+      "path": "sdk/ontology/objects/FsmStateNode.ts",
+      "sha256": "9f6890d8c3c97e8fceef605cc809de38db378710276f584face508ee2876d521"
+    },
+    {
+      "path": "sdk/ontology/objects/GeneratedArtifact.ts",
+      "sha256": "770a805032d487731ac6d5ecf3bc39a8a684c6ceb73320add11e565b43c203ba"
+    },
+    {
+      "path": "sdk/ontology/objects/LintDiagnostic.ts",
+      "sha256": "32512aff5a235e3b8f6c6494097ff8b89680817f91c3aa486c20fbe82751e60e"
+    },
+    {
+      "path": "sdk/ontology/objects/RepositoryAnchor.ts",
+      "sha256": "a6ae64df9ad1572f3a6616a09877590fd1a1b202aa255e8afc251d6dbd0d50c8"
+    },
+    {
+      "path": "sdk/ontology/objects/SekaiShushuDomain.ts",
+      "sha256": "abd262a8c384a5265f967294442d437a6ab331b38a318b555edbe60af6d06439"
+    },
+    {
+      "path": "sdk/ontology/queries.ts",
+      "sha256": "8e609bb71c20b858c77f0e9f90bb1319db8477b13f9f965f1a1e18524bf50881"
+    }
+  ]
+}

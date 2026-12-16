@@ -1,0 +1,42 @@
+; Markdown Documentation OaC Manifest for com-junkawasaki/ssot
+; Metadata + SHA-256 index only (full-text-held: false, ADR-0093 safe).
+
+(ontology com.junkawasaki.ssotfsmontology.docs
+  (:version 1)
+  (:schema-version "kotoba/oac/v1")
+  (:authority "com-junkawasaki/ssot")
+  (:imports ["lang/ontology-as-code.kotoba" "west-manifest/docs/process-cycle/ontology/oac/governance-core.kotoba"])
+  (:md-count 5)
+  (:full-text-held false)
+
+  (instance :gov/DocumentationArtifact :md/doc-1
+    (:md/path "DLS.md")
+    (:md/role :doc)
+    (:md/bytes 583)
+    (:md/sha256 "037cf2b2d7753e1bd893290bcd072f1c111235a3ad83b32b916d3859229a4a49"))
+
+  (instance :gov/DocumentationArtifact :md/doc-2
+    (:md/path "README.md")
+    (:md/role :readme)
+    (:md/bytes 18528)
+    (:md/sha256 "b206d295816a2cccf54880c5527672b2b0016ee8a01021432a34717b7c36b0db"))
+
+  (instance :gov/DocumentationArtifact :md/doc-3
+    (:md/path "ssot/CHANGELOG.md")
+    (:md/role :doc)
+    (:md/bytes 231)
+    (:md/sha256 "29034929ce7f69d8a20710f9c9ac5bc22f06dfd419d239fa8ca4264c746f6217"))
+
+  (instance :gov/DocumentationArtifact :md/doc-4
+    (:md/path "ssot/README.md")
+    (:md/role :readme)
+    (:md/bytes 1774)
+    (:md/sha256 "800a41042019d4234ed3ab8da3f8a8d05c151c0d7b389b611aee4698db5b23b2"))
+
+  (instance :gov/DocumentationArtifact :md/doc-5
+    (:md/path "ssot/vsc-extension-quickstart.md")
+    (:md/role :doc)
+    (:md/bytes 1587)
+    (:md/sha256 "102a820e47a5751ae3029be54387fb5dc1b463493f688735c7a440974225e047"))
+
+)
